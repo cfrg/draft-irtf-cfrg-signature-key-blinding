@@ -5,12 +5,12 @@
 WG Working Group                                                F. Denis
 Internet-Draft                                               Fastly Inc.
 Intended status: Informational                                  E. Eaton
-Expires: 18 March 2027                            University of Waterloo
+Expires: 2 July 2027                              University of Waterloo
                                                               T. Lepoint
                                                                         
                                                               C. A. Wood
                                                         Cloudflare, Inc.
-                                                       14 September 2026
+                                                        29 December 2026
 
 
                    Key Blinding for Signature Schemes
@@ -61,7 +61,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 18 March 2027.
+   This Internet-Draft will expire on 2 July 2027.
 
 Copyright Notice
 
@@ -363,7 +363,7 @@ Table of Contents
    prefix2) are computed.  More specifically, BlindKeySign(skS, bk, ctx,
    msg) works as follows:
 
-   1.  Hash the private key skS, 57 octets, using SHAKE256(skS, 117).
+   1.  Hash the private key skS, 57 octets, using SHAKE256(skS, 114).
        Let h1 denote the resulting digest.  Construct the secret scalar
        s1 from the first half of h1, and the corresponding public key
        A1, as described in Section 5.2.5 of [RFC8032].  Let prefix1
@@ -371,7 +371,7 @@ Table of Contents
 
    2.  Construct the blind_ctx as concat(bk, 0x00, ctx), where bk is a
        57-byte octet string, hash the result using SHAKE256(blind_ctx,
-       117), and store the digest in a 117-octet digest, denoted h2.
+       114), and store the digest in a 114-octet buffer, denoted h2.
        Interpret the lower 57 bytes buffer as a little-endian integer,
        forming a secret scalar s2.  Note that this explicitly skips the
        buffer pruning step in Section 5.2 of [RFC8032].  Let prefix2
@@ -498,16 +498,17 @@ Table of Contents
 10.1.  Ed25519 Test Vectors
 
    This section contains test vectors for Ed25519 as described in
-   [RFC8032].  Each test vector lists the serialized signing key (skS),
-   blind key (bk), and public key (pkS) encoded as hexadecimal strings;
-   skS and bk are serialized as little-endian 32-byte encoding of the
-   scalar value with the top three bits set to zero, whereas pkS is
-   serialized as described in Section 5.1.2 of [RFC8032].  Each test
-   vector also includes the blinded public key (pkR) computed from skS
-   and bk, serialized similarly to pkS and encoded as a hexadecimal
-   string.  Finally, each vector includes the message and signature
-   values, each encoded as hexadecimal strings.  The signature is
-   encoded as specified in Section 5.1.6 of [RFC8032].
+   [RFC8032].  Each test vector lists the signing key (skS), blind key
+   (bk), and public key (pkS) encoded as hexadecimal strings.  The skS
+   and bk values are 32-octet strings representing the private signing
+   key seed (as in Section 5.1.5 of [RFC8032]) and the blind seed, which
+   are hashed to derive the signing and blinding scalars.  The public
+   key pkS is serialized as described in Section 5.1.2 of [RFC8032].
+   Each test vector also includes the blinded public key (pkR) computed
+   from skS and bk, serialized similarly to pkS and encoded as a
+   hexadecimal string.  Finally, each vector includes the message and
+   signature values, each encoded as hexadecimal strings.  The signature
+   is encoded as specified in Section 5.1.6 of [RFC8032].
 
 // Randomly generated private key and blind seed, empty context
 
