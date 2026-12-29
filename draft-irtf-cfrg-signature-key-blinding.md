@@ -367,14 +367,14 @@ Ed25519ctx, and Ed25519, except in how the scalars (s1, s2), public keys (A1, A2
 and message strings (prefix1, prefix2) are computed. More specifically,
 BlindKeySign(skS, bk, ctx, msg) works as follows:
 
-1. Hash the private key skS, 57 octets, using SHAKE256(skS, 117). Let h1 denote the
+1. Hash the private key skS, 57 octets, using SHAKE256(skS, 114). Let h1 denote the
    resulting digest. Construct the secret scalar s1 from the first
    half of h1, and the corresponding public key A1, as described in
    {{Section 5.2.5 of RFC8032}}. Let prefix1 denote the second half of the
    hash digest, h1[57],...,h1[113].
 1. Construct the blind_ctx as concat(bk, 0x00, ctx), where bk is a 57-byte octet
-   string, hash the result using SHAKE256(blind_ctx, 117), and store the digest in a 117-octet
-   digest, denoted h2. Interpret the lower 57 bytes buffer as a little-endian
+   string, hash the result using SHAKE256(blind_ctx, 114), and store the digest in a 114-octet
+   buffer, denoted h2. Interpret the lower 57 bytes buffer as a little-endian
    integer, forming a secret scalar s2. Note that this explicitly skips the buffer
    pruning step in {{Section 5.2 of RFC8032}}. Let prefix2 denote the second half of
    the hash digest, h2[57],...,h2[113].
@@ -477,10 +477,12 @@ covered in this document.
 ## Ed25519 Test Vectors
 
 This section contains test vectors for Ed25519 as described in {{RFC8032}}.
-Each test vector lists the serialized signing key (skS), blind key (bk), and
-public key (pkS) encoded as hexadecimal strings; skS and bk are serialized
-as little-endian 32-byte encoding of the scalar value with the top three bits
-set to zero, whereas pkS is serialized as described in {{Section 5.1.2 of RFC8032}}.
+Each test vector lists the signing key (skS), blind key (bk), and
+public key (pkS) encoded as hexadecimal strings.
+The skS and bk values are 32-octet strings representing the private signing key
+seed (as in {{Section 5.1.5 of RFC8032}}) and the blind seed, which are hashed
+to derive the signing and blinding scalars.
+The public key pkS is serialized as described in {{Section 5.1.2 of RFC8032}}.
 Each test vector also includes the blinded public key (pkR) computed from skS and
 bk, serialized similarly to pkS and encoded as a hexadecimal string. Finally, each vector
 includes the message and signature values, each encoded as hexadecimal strings.
