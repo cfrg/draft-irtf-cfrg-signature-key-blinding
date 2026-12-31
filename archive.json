@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-29T05:15:49.027566+00:00",
+  "timestamp": "2026-12-31T04:18:01.275966+00:00",
   "repo": "cfrg/draft-irtf-cfrg-signature-key-blinding",
   "labels": [
     {
@@ -653,6 +653,30 @@
       "updatedAt": "2026-03-22T21:15:34Z",
       "closedAt": "2026-03-22T21:15:34Z",
       "comments": []
+    },
+    {
+      "number": 46,
+      "id": "I_kwDOGj2OAM8AAAABtmnRkg",
+      "title": "draft-11: skS and bk in the Ed25519 test vectors are not scalars",
+      "url": "https://github.com/cfrg/draft-irtf-cfrg-signature-key-blinding/issues/46",
+      "state": "CLOSED",
+      "author": "b7n0de",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "The four Ed25519 vectors in draft-11 are right. One sentence above them does not fit. It describes `skS` and `bk` as scalars.\n\n### Section 10.1\n\n- **The sentence.** `skS` and `bk` are the \"little-endian 32-byte encoding of the scalar value with the top three bits set to zero\".\n- **The values.** They are octet strings that go into the hash in Section 4.2. The top three bits are not zero in `skS` of vectors 1, 2 and 4 and in `bk` of vector 3.\n- **The check.** With `skS` hashed first, `pkS`, `pkR` and the signature match in all four. With `skS` as the scalar, `pkS` never matches.\n\n### Possible wording\n\n- **Instead.** `skS` and `bk` are 32-octet strings; Section 4.2 hashes `skS` and `concat(bk, 0x00, ctx)`.\n\n### Nearby\n\n- **Length.** Section 5.2 writes `SHAKE256(..., 117)`. Section 5.1 and RFC 8032 use 114. For the same input, both give the same first 114 octets.\n\nAssisted by little helpers.\n",
+      "createdAt": "2026-12-29T09:44:39Z",
+      "updatedAt": "2026-12-29T11:43:53Z",
+      "closedAt": "2026-12-29T11:43:42Z",
+      "comments": [
+        {
+          "author": "jedisct1",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Thank you!",
+          "createdAt": "2026-12-29T11:43:53Z",
+          "updatedAt": "2026-12-29T11:43:53Z"
+        }
+      ]
     }
   ],
   "pulls": [
